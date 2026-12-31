@@ -1,5 +1,5 @@
 # Description
-A custom script I made that scrapes [DekuDeals](https://www.dekudeals.com) using a specified query term, which is used to create a custom discord rich presence. This is a purely personal project, so I probably won't maintain it that closely, but I've outlined the basic steps to get this working for yourself.
+A custom script I made that scrapes [Nintendo of Europe](https://www.nintendo.com/en-gb/) using a specified query term, which is used to create a custom discord rich presence. This is a purely personal project, so I probably won't maintain it that closely, but I've outlined the basic steps to get this working for yourself.
 
 ![custom-rpc.png](custom-rpc.png)
 

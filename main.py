@@ -60,11 +60,23 @@ def scrape_item_page(item_url: str):
 
 
 def search_deku(query: str):
-    item_url = find_first_item_url(query)
-    page_data = scrape_item_page(item_url)
+    resp = requests.get(
+        "https://searching.nintendo-europe.com/en/select",
+        params={"q": query, "fq": "type:GAME", "rows": 1, "wt": "json"},
+        timeout=10,
+    )
+    resp.raise_for_status()
 
-    title, image_url = page_data
-    return title, image_url, item_url
+    docs = resp.json()["response"]["docs"]
+    if not docs:
+        sys.exit(f"no game found for: {query}")
+
+    game = docs[0]
+    image_url = game["image_url_sq_s"]
+    if image_url.startswith("//"):
+        image_url = "https:" + image_url
+
+    return game["title"], image_url, "https://www.nintendo.com" + game["url"]
 
 
 def main():
