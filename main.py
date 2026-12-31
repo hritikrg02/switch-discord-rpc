@@ -23,42 +23,6 @@ HEADERS = {
 }  # fake user agent
 
 
-# search dekudeals for the query
-def find_first_item_url(query: str):
-    resp = requests.get(
-        "https://www.dekudeals.com/search",
-        params={"q": query},
-        headers=HEADERS,
-        timeout=10,
-    )
-    resp.raise_for_status()
-
-    soup = BeautifulSoup(resp.text, "html.parser")
-
-    first_result = soup.select_one(".col.d-block")
-    link_tag = first_result.select_one("a.main-link")
-
-    return "https://www.dekudeals.com" + link_tag["href"]
-
-
-# given the product page for an item, get the title and image
-def scrape_item_page(item_url: str):
-    resp = requests.get(item_url, headers=HEADERS, timeout=10)
-    resp.raise_for_status()
-
-    soup = BeautifulSoup(resp.text, "html.parser")
-
-    title_tag = soup.select_one('meta[property="og:title"]')
-    image_tag = soup.select_one("img.shadow-img-large")
-
-    title = (
-        title_tag["content"].split(" | Deku Deals")[0].strip()
-    )  # strip off " | Deku Deals" suffix
-    image_url = image_tag["src"]
-
-    return title, image_url
-
-
 def search_deku(query: str):
     resp = requests.get(
         "https://searching.nintendo-europe.com/en/select",
